@@ -48,7 +48,8 @@ def solve(case):
                     recalled.append(n)
     # Reply: name + exactly one mood word, recalled names, plain filler
     # that holds no other mood-list word and no banned phrase.
-    reply = "%s, %s! I am here, and I am listening." % (name, MOOD[mood])
+    # .get() guards an unexpected mood value instead of crashing the run.
+    reply = "%s, %s! I am here, and I am listening." % (name, MOOD.get(mood, "yay"))
     if recalled:
         reply += " I remember %s." % " and ".join(recalled)
     else:
